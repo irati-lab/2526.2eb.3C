@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Interactivo - Agrupamientos 3ºC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* Toggle Animations */
+        .content-section {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .content-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Pantalla de Login Confidencial -->
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0f172a] backdrop-blur-md transition-opacity duration-500">
+        <div class="glass-card rounded-2xl p-8 shadow-2xl max-w-md w-full mx-4 text-center border-t-4 border-t-blue-500 relative overflow-hidden">
+            <!-- Efecto de luz de fondo -->
+            <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-500 rounded-full blur-[80px] opacity-20"></div>
+            
+            <i class="fa-solid fa-user-shield text-5xl text-blue-400 mb-4 relative z-10"></i>
+            <h2 class="text-2xl font-bold text-white mb-2 relative z-10">Acceso Confidencial</h2>
+            <p class="text-slate-400 mb-6 text-sm relative z-10">Información estratégica y protocolos de tutoría (3ºC). Por favor, introduce el código de acceso.</p>
+            
+            <form id="login-form" onsubmit="checkPassword(event)" class="relative z-10">
+                <input type="password" id="password-input" class="w-full bg-slate-800/80 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors mb-4 text-center tracking-widest text-lg shadow-inner" placeholder="Código..." autofocus>
+                <p id="error-message" class="text-rose-400 text-sm mb-4 hidden bg-rose-900/20 py-2 rounded font-medium border border-rose-900/50">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Código incorrecto
+                </p>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-blue-900/50">
+                    <i class="fa-solid fa-unlock-keyhole mr-2"></i> Desbloquear Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-content" class="max-w-7xl mx-auto hidden opacity-0 transition-opacity duration-700">
+        <!-- Header & Toggle -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                Ecosistema 3ºC: Agrupamientos
+            </h1>
+            <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
+                Selecciona el rol para adaptar el discurso. El diseño de las islas cooperativas busca bioseguridad emocional, tutoría entre iguales y control de distracciones.
+            </p>
+
+            <!-- Interactive Toggle -->
+            <div class="inline-flex bg-slate-800 p-1 rounded-full border border-slate-700 shadow-lg relative">
+                <button id="btn-profesorado" onclick="switchView('profesorado')" class="relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 text-white bg-blue-600 shadow-md">
+                    <i class="fa-solid fa-chalkboard-user mr-2"></i> Visión Profesorado
+                </button>
+                <button id="btn-alumnado" onclick="switchView('alumnado')" class="relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-users-rays mr-2"></i> Mensaje al Alumnado
+                </button>
+            </div>
+        </header>
+
+        <!-- Grid de Grupos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- GRUPO 1 -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl hover:border-blue-500/50 transition-colors">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-bold uppercase tracking-wider border border-blue-500/30">Grupo 1</span>
+                    <i class="fa-solid fa-bridge-water text-slate-500 text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Integración</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Jessi</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Miruna</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Filip</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Flavius</span>
+                </div>
+
+                <!-- Contenido Profesorado -->
+                <div class="content-section view-profesorado active">
+                    <h3 class="text-blue-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-bullseye mr-1"></i> Objetivo Docente</h3>
+                    <ul class="text-slate-300 space-y-2 text-sm">
+                        <li><span class="text-emerald-400 font-bold">Protocolo Bullying:</span> Intervención directa para romper la soledad de Filip.</li>
+                        <li><strong class="text-white">Jessi:</strong> Ejerce de "tutora natural" gracias a su madurez.</li>
+                        <li><strong class="text-white">Flavius:</strong> Extraído del foco disruptivo de EF, aporta un anclaje masculino noble y sano.</li>
+                        <li><strong class="text-white">Miruna:</strong> Encuentra tranquilidad bajo el paraguas de seguridad de Jessi.</li>
+                    </ul>
+                </div>
+
+                <!-- Contenido Alumnado -->
+                <div class="content-section view-alumnado">
+                    <h3 class="text-emerald-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-comment-dots mr-1"></i> Cómo vendérselo a ellos</h3>
+                    <div class="bg-slate-800/50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
+                        <p class="text-slate-200 text-sm italic">
+                            "Sois el pilar humano de esta clase. Os hemos unido porque tenéis una empatía brutal. Vuestra misión es construir una mesa donde todos podáis dar vuestra mejor versión sin ruido. Necesitamos vuestra lealtad para demostrar que la excelencia académica nace del compañerismo."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRUPO 2 -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl hover:border-purple-500/50 transition-colors">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs font-bold uppercase tracking-wider border border-purple-500/30">Grupo 2</span>
+                    <i class="fa-solid fa-heart-pulse text-slate-500 text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Sanación de Vínculos</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Somaya</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Rania</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Luana</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Alexa</span>
+                </div>
+
+                <div class="content-section view-profesorado active">
+                    <h3 class="text-purple-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-bullseye mr-1"></i> Objetivo Docente</h3>
+                    <ul class="text-slate-300 space-y-2 text-sm">
+                        <li><span class="text-rose-400 font-bold">Protocolo Prevención:</span> La prioridad absoluta es el bienestar emocional de Luana.</li>
+                        <li><strong class="text-white">Sinergia natural:</strong> Sanar su amistad baja las defensas de Luana y la desbloquea.</li>
+                        <li><strong class="text-white">Alexa (Motor y Escudo):</strong> Su perfil riguroso evitará que la mesa sea solo un "club social" y asegurará el trabajo.</li>
+                    </ul>
+                </div>
+
+                <div class="content-section view-alumnado">
+                    <h3 class="text-emerald-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-comment-dots mr-1"></i> Cómo vendérselo a ellas</h3>
+                    <div class="bg-slate-800/50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
+                        <p class="text-slate-200 text-sm italic">
+                            "Sois pura energía y talento juntas, pero a veces os perdéis en el camino. Os sentamos juntas para que demostréis que podéis mantener esa amistad enfocándola en arrasar académicamente. Alexa, confiamos en tu integridad para marcar el ritmo de trabajo del equipo."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRUPO 3 -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl hover:border-teal-500/50 transition-colors">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-500/30">Grupo 3</span>
+                    <i class="fa-solid fa-shield-halved text-slate-500 text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Círculo de Empatía</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Fati</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Ali Sheer</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Valeria</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Ander</span>
+                </div>
+
+                <div class="content-section view-profesorado active">
+                    <h3 class="text-teal-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-bullseye mr-1"></i> Objetivo Docente</h3>
+                    <ul class="text-slate-300 space-y-2 text-sm">
+                        <li><strong class="text-white">Valeria (Protegida):</strong> Creación de una burbuja anti-ansiedad para frenar sus bloqueos.</li>
+                        <li><strong class="text-white">Fati y Ali Sheer:</strong> Aportan excelencia académica, madurez y empatía serena.</li>
+                        <li><strong class="text-white">Ander (Mentor):</strong> Asume el rol de ayudante para canalizar su rapidez mental (evita que se aburra y hable). Queda 100% aislado del "salseo".</li>
+                    </ul>
+                </div>
+
+                <div class="content-section view-alumnado">
+                    <h3 class="text-emerald-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-comment-dots mr-1"></i> Cómo vendérselo a ellos</h3>
+                    <div class="bg-slate-800/50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
+                        <p class="text-slate-200 text-sm italic">
+                            "Esta es la mesa del talento tranquilo. Os hemos elegido porque sois un refugio de respeto. Vuestra misión principal es atreveros a debatir, pensar en voz alta y demostrar que en este rincón nadie juzga a nadie por equivocarse. Queremos escucharos brillar."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRUPO 4 -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl hover:border-orange-500/50 transition-colors">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs font-bold uppercase tracking-wider border border-orange-500/30">Grupo 4</span>
+                    <i class="fa-solid fa-lightbulb text-slate-500 text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Creatividad y Foco</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Joshua</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Nayle</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Yker</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Erick</span>
+                </div>
+
+                <div class="content-section view-profesorado active">
+                    <h3 class="text-orange-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-bullseye mr-1"></i> Objetivo Docente</h3>
+                    <ul class="text-slate-300 space-y-2 text-sm">
+                        <li><strong class="text-white">Responsabilidad por contagio:</strong> Reactivar "talentos dormidos".</li>
+                        <li><strong class="text-white">Joshua (El Faro):</strong> Su cambio radical y concentración marcarán el ritmo de la mesa.</li>
+                        <li><strong class="text-white">Yker (Portavoz):</strong> Canaliza su necesidad de hablar asumiendo la voz del grupo. Se le separa de sus focos en EF.</li>
+                        <li><strong class="text-white">Nayle y Erick:</strong> Freno al desinfle académico en un entorno dinámico.</li>
+                    </ul>
+                </div>
+
+                <div class="content-section view-alumnado">
+                    <h3 class="text-emerald-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-comment-dots mr-1"></i> Cómo vendérselo a ellos</h3>
+                    <div class="bg-slate-800/50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
+                        <p class="text-slate-200 text-sm italic">
+                            "Tenéis un talento increíble que no aprovecháis al 100%. Esta es vuestra oportunidad para despertar. Joshua, tienes la responsabilidad de liderar este cambio; los demás, vuestro reto es romper la pereza y demostrar que no sois alumnos de 'cinco pelado'."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRUPO 5 -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl hover:border-indigo-500/50 transition-colors">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-full text-xs font-bold uppercase tracking-wider border border-indigo-500/30">Grupo 5</span>
+                    <i class="fa-solid fa-anchor text-slate-500 text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Responsabilidad</h2>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Sara</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Esaú</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Joaquín</span>
+                    <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded text-sm font-medium">Said</span>
+                </div>
+
+                <div class="content-section view-profesorado active">
+                    <h3 class="text-indigo-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-bullseye mr-1"></i> Objetivo Docente</h3>
+                    <ul class="text-slate-300 space-y-2 text-sm">
+                        <li><strong class="text-white">Control Ambiental:</strong> Búsqueda de silencio absoluto y concentración forzada.</li>
+                        <li><strong class="text-white">Sara (Líder):</strong> Validación de su enorme salto madurativo dándole el peso académico de la mesa.</li>
+                        <li><strong class="text-white">Said y Esaú:</strong> Separados de sus distracciones crónicas para cerrar vías de escape.</li>
+                        <li><strong class="text-white">Joaquín:</strong> Gana seguridad para preguntar dudas en un entorno altamente calmado.</li>
+                    </ul>
+                </div>
+
+                <div class="content-section view-alumnado">
+                    <h3 class="text-emerald-400 font-semibold text-sm uppercase mb-2"><i class="fa-solid fa-comment-dots mr-1"></i> Cómo vendérselo a ellos</h3>
+                    <div class="bg-slate-800/50 border-l-4 border-emerald-500 p-4 rounded-r-lg">
+                        <p class="text-slate-200 text-sm italic">
+                            "Sois el motor diésel de la clase. Sara, confiamos ciegamente en tu nueva madurez para guiar al equipo. Vuestro objetivo es el trabajo diario, en absoluto silencio, demostrando que con constancia y sin hacer ruido se llega directamente a la excelencia."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- METÁFORA DEL CORAL (Visible solo en Profesorado) -->
+            <div id="coral-metaphor" class="glass-card rounded-2xl p-6 shadow-xl border-t-4 border-t-pink-500 col-span-1 md:col-span-2 lg:col-span-1 transition-all duration-300">
+                <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-solid fa-water text-pink-400 text-2xl"></i>
+                    <h2 class="text-xl font-bold text-pink-400">El Cierre de Junta</h2>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                    "Si miramos a 3ºC solo a través de la estadística pura y dura, igual solo vemos caos. Pero si nos ponemos las gafas adecuadas, nos daremos cuenta de que esta clase es exactamente igual que un <strong class="text-white">arrecife de coral</strong>. Es un ecosistema precioso, lleno de vida y de talento, pero al mismo tiempo es <strong class="text-pink-300">extremadamente frágil</strong>. Cada pieza, cada alumno, sostiene al de al lado. Si tocamos algo de forma brusca, si aplicamos medidas sin cuidado o rompemos estas sinergias, corremos el riesgo de estropear todo el ecosistema. Pero su fragilidad no quita ni un ápice de la inmensa belleza que estamos consiguiendo este curso. ¡Vamos a cuidarla! Si cuidamos el ecosistema, las notas llegarán solas."
+                </p>
+                <div class="bg-slate-800/80 p-3 rounded text-xs text-slate-400 border border-slate-700">
+                    <i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> Usa esta metáfora al final de tu exposición para recalcar que la disposición de las islas es para la supervivencia y crecimiento del grupo.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script de Interactividad -->
+    <script>
+        function checkPassword(event) {
+            event.preventDefault(); // Evita que recargue la página
+            const input = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('error-message');
+            const loginScreen = document.getElementById('login-screen');
+            const mainContent = document.getElementById('main-content');
+
+            if (input === 'agoitz2526') {
+                // Contraseña correcta: Animación de salida
+                errorMsg.classList.add('hidden');
+                loginScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    loginScreen.style.display = 'none';
+                    mainContent.classList.remove('hidden');
+                    
+                    // Pequeño retraso para que la transición de opacidad del panel funcione
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                    }, 50);
+                }, 500); // Espera a que termine el fundido a negro
+            } else {
+                // Contraseña incorrecta
+                errorMsg.classList.remove('hidden');
+                document.getElementById('password-input').value = '';
+                document.getElementById('password-input').focus();
+            }
+        }
+
+        function switchView(viewType) {
+            const btnProfesorado = document.getElementById('btn-profesorado');
+            const btnAlumnado = document.getElementById('btn-alumnado');
+            
+            const profContents = document.querySelectorAll('.view-profesorado');
+            const alumContents = document.querySelectorAll('.view-alumnado');
+            const coralMetaphor = document.getElementById('coral-metaphor');
+
+            if (viewType === 'profesorado') {
+                // Estilo botones
+                btnProfesorado.className = "relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 text-white bg-blue-600 shadow-md";
+                btnAlumnado.className = "relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white bg-transparent";
+                
+                // Mostrar/Ocultar contenido
+                alumContents.forEach(el => el.classList.remove('active'));
+                setTimeout(() => {
+                    profContents.forEach(el => el.classList.add('active'));
+                }, 100);
+
+                // Mostrar metáfora del coral
+                coralMetaphor.style.display = 'block';
+                setTimeout(() => coralMetaphor.style.opacity = '1', 50);
+
+            } else {
+                // Estilo botones
+                btnAlumnado.className = "relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 text-white bg-emerald-600 shadow-md";
+                btnProfesorado.className = "relative z-10 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 text-slate-400 hover:text-white bg-transparent";
+                
+                // Mostrar/Ocultar contenido
+                profContents.forEach(el => el.classList.remove('active'));
+                setTimeout(() => {
+                    alumContents.forEach(el => el.classList.add('active'));
+                }, 100);
+
+                // Ocultar metáfora del coral (no es para los alumnos)
+                coralMetaphor.style.opacity = '0';
+                setTimeout(() => coralMetaphor.style.display = 'none', 300);
+            }
+        }
+    </script>
+</body>
+</html>
